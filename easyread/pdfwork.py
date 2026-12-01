@@ -117,7 +117,7 @@ def crop(root: Path, page: int, box: list[float], out_name: str, scale: float = 
 
 _MATH = re.compile(r"\$[^$]*\$")
 _ALNUM = re.compile(r"[a-z0-9]")
-LOCATE_VERSION = "10"  # 模型给框的图也改用 PDF 图形边界（v1.6.7）； 从上一页接过来的段落也找得到；每句（snts）、每个英文词（words）记下原页上的框；旧论文打开时重算。
+LOCATE_VERSION = "11"  # 扫描版的页：图的线条从墨里找、不再把整页图片当成图（v1.6.10）； 模型给框的图也改用 PDF 图形边界（v1.6.7）； 从上一页接过来的段落也找得到；每句（snts）、每个英文词（words）记下原页上的框；旧论文打开时重算。
 
 
 def _norm(s: str) -> str:

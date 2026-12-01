@@ -98,10 +98,17 @@ def _clear_gap(a, b, blockers):
                    for c in blockers)
 
 
-def _graphics(page, occupied, captions, visible):
+def _scanned(page):
+    """整页是一张图片（扫描版）。"""
+    return any(_area(b) >= .8 for b in (_box(obj, page) for obj in page.images) if b)
+
+
+def _graphics(page, occupied, captions, visible, scan_ink=None):
     images = []
     for obj in page.images:
         box = _box(obj, page)
+        if box and _area(box) >= .8:
+            continue  # 扫描版整页的图：图的线条改从墨里找（scan_ink），不能整页当成一张图
         box = visible(box) if box else None  # 图片自带的白边不算图
         if box and _area(box) < .8 and box[3] > .06 and box[1] < .94 \
                 and box[2] - box[0] >= .04 and box[3] - box[1] >= .025 \
@@ -111,9 +118,12 @@ def _graphics(page, occupied, captions, visible):
             images.append(box)
 
     paths = []
-    for obj in page.lines + page.rects + page.curves:
-        box = _box(obj, page)
-        if not box or _area(box) >= .8 or box[3] < .06 or box[1] > .94 or _blank_fill(obj):
+    shapes = [b for b in (_box(obj, page) for obj in page.lines + page.rects + page.curves
+                          if not _blank_fill(obj)) if b]
+    # 扫描版：抹掉 OCR 文字后剩下的墨一块一块当成路径（线条、箭头、照片）
+    shapes += [b for b in scan_ink or [] if not _separator(b)]
+    for box in shapes:
+        if _area(box) >= .8 or box[3] < .06 or box[1] > .94:
             continue
         if _separator(box):
             continue  # Page separators, not figure components.
@@ -148,12 +158,14 @@ def _page_regions(page, captions, occupied, render, running=()):
     all_words = [b for b in (_box(word, page) for word in page.extract_words()) if b]
     separators = _separators(page)
     top, bottom = page_margins.margins(separators, running)
-    masks = render(all_words + separators)
+    scanned = _scanned(page)
+    masks = render(all_words + separators, scanned)
     if masks is None:
         return {}  # 渲染不了就无法确认哪些图形看得见，交给题注估算
     mask, ink = masks
     graphics, marks = _graphics(page, occupied, [c["box"] for c in captions.values()],
-                                lambda box: figure_pixels.trim(mask, box))
+                                lambda box: figure_pixels.trim(mask, box),
+                                figure_pixels.blobs(mask) if scanned else None)
     assigned = {bid: [] for bid in captions}
     for graphic in graphics:
         bid = min(captions, key=lambda key: _score(graphic, captions[key], aspect))
@@ -188,7 +200,7 @@ def _page_regions(page, captions, occupied, render, running=()):
         # Vector plots can put labels just outside their paths. Keep those labels,
         # while excluding body paragraphs and captions belonging to other figures.
         # 标签可以一个挨一个连出去（图里的小标题、坐标轴说明常是 PDF 文字）。
-        labels, pending = [], [b for b in words + marks if not _covered(b, others)]
+        labels, pending = [], [b for b in words + marks if not _covered(b, others + [caption["box"]])]  # 题注的字不当标签
         while True:
             near = [b for b in pending if any(_distance(b, g, aspect) <= .03 for g in selected + labels)]
             if not near:
@@ -198,11 +210,17 @@ def _page_regions(page, captions, occupied, render, running=()):
         bounds = _bounds(selected + labels + [caption["box"]])
         cap, drawing = caption["box"], _bounds(selected)
         # 题注整个在图下方（或上方）时，图框不越过题注继续往外扩；侧边题注和图上下重叠，不受限。
+        apart = False
         if caption.get("caption_pos", "below") == "below":
             if cap[1] >= drawing[3] - .01:
                 bounds[3] = cap[3]
+                apart = True
         elif cap[3] <= drawing[1] + .01:
             bounds[1] = cap[1]
+            apart = True
+        if apart:  # 题注整个在图外：裁图时会切掉题注，左右就照图本身，不因为题注较宽多带一片空白或旁边的字
+            inner = _bounds(selected + labels)
+            bounds[0], bounds[2] = inner[0], inner[2]
         result[bid] = [round(max(0, bounds[0] - .008), 4), round(max(0, bounds[1] - .008), 4),
                        round(min(1, bounds[2] + .008), 4), round(min(1, bounds[3] + .008), 4)]
     return result
@@ -231,9 +249,10 @@ def locate_figures(root: Path, blocks: list[dict], layout: dict) -> dict[str, li
                     continue
                 occupied = [box for bid, loc in layout.items() if bid not in caption_ids and loc["page"] == pn
                             for box in loc.get("boxes") or [loc["box"]]]
-                def render(erase, pn=pn):
+                def render(erase, scanned=False, pn=pn):
                     try:
-                        return figure_pixels.visible_mask(root / "source.pdf", pn - 1, erase)
+                        make = figure_pixels.scan_mask if scanned else figure_pixels.visible_mask
+                        return make(root / "source.pdf", pn - 1, erase)
                     except Exception:  # noqa: BLE001
                         log.exception("渲染原页失败 %s 第 %s 页", root, pn)
                         return None
