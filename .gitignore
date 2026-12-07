@@ -13,6 +13,7 @@ build/
 dist/
 /outputs/
 /prefs.json
+/api_usage.json
 /limits.json
 /update.json
 .limits.json
@@ -21,7 +22,10 @@ dist/
 /promo/
 
 # 本机工具和内部工作记录
-.claude/
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+!.claude/hooks/
 .ruff_cache/
 /docs/tasks/
 .pytest_cache/
