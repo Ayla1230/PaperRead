@@ -59,6 +59,17 @@ function backendCommand() {
 
 // macOS / Linux 從啟動臺、桌面圖示開啟時，拿不到終端裡配的 PATH（Homebrew、npm 全域性目錄），
 // 後端會找不到 claude / codex。向使用者的登入 shell 要一份 PATH 補上。
+// Ayla1230：啟動失敗時附上後端紀錄檔的最後幾行和位置，方便回報
+function logTail() {
+  const file = path.join(process.env.EASYREAD_HOME || path.join(os.homedir(), "PaperRead"), "easyread.log");
+  try {
+    const lines = fs.readFileSync(file, "utf8").trim().split(/\r?\n/).slice(-8).join("\n");
+    return (isZh() ? "\n\n紀錄檔：" : "\n\nLog: ") + file + "\n" + lines;
+  } catch {
+    return (isZh() ? "\n\n紀錄檔：" : "\n\nLog: ") + file;
+  }
+}
+
 function startBackend() {
   // On macOS an app can stay alive after its last window closes. Reopening
   // the window must reuse that backend, rather than orphaning the old one.
@@ -88,9 +99,9 @@ function startBackend() {
       fn(value);
     };
     const timer = setTimeout(() => {
-      finish(reject, new Error((isZh() ? "PaperRead 後端啟動超時。" : "PaperRead backend timed out while starting. ") + output.slice(-500)));
+      finish(reject, new Error((isZh() ? "PaperRead 後端啟動超時。" : "PaperRead backend timed out while starting. ") + output.slice(-500) + logTail()));
       stopBackend();
-    }, 30000);
+    }, 120000);  // Ayla1230：Windows 單一執行檔要先解壓、防毒掃描，30 秒常不夠
 
     startup.mark(app, "backend-spawn");
     backend = spawn(launch.command, launch.args, {
