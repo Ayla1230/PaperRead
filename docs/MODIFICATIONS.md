@@ -63,6 +63,7 @@ git log 60a645f..HEAD --oneline          # 修改版的所有提交
 | Gemini 原生連線、每日額度用完自動停並說明重設時間 | v1.6.9 |
 | 翻譯版的圖（單張並排、多張小圖放下面） | v1.6.9 |
 | 首頁翻卡時鐘 | v1.6.9 |
+| 浮水印守衛：浮水印被拿掉會自動補回，並出現無害的小提醒（黑貓、分頁標題、複製附出處），放回去就停 | v1.6.13 |
 
 ## 四、介面與操作
 
@@ -91,6 +92,7 @@ git log 60a645f..HEAD --oneline          # 修改版的所有提交
 | 閱讀頁顯示 | `easyread/web/js/reader/render.js`、`css/reader.css` 等 | 圖表、翻譯版的圖、表格、星號 |
 | 社科研究 | `easyread/research_v2.py`、`web/js/research/workspace.js` | 社科研究功能 |
 | 桌面版啟動 | `electron/main.cjs` | 等待時間、錯誤訊息附紀錄檔 |
+| 授權書 | `LICENSE` | 保留原作者署名，加上 Ayla1230 修改部分的署名 |
 | 打包與測試 | `.github/workflows/*.yml` | 安裝檔先上傳、測試錯誤標示 |
 
 完整清單：`git diff 60a645f HEAD --stat`。
