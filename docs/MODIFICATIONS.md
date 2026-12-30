@@ -7,15 +7,15 @@
 ## 一、原作者底稿
 
 - 原作者：[YuriyLin/PaperRead](https://github.com/YuriyLin/PaperRead)（MIT 授權）
-- 分出來的那一版：`60a645f`（2026-10-27，「upgrade interactive mind map with mind-elixir-core…」），在本 repo 打了標籤 **`upstream-base`**。
+- 分出來的那一版：`60a645f`（2026-10-27，「upgrade interactive mind map with mind-elixir-core…」）。
 - 在那之前的提交全部是原作者寫的，原封不動保留在 Git 歷史裡；之後的提交是這個修改版加的。
 
 比對方式：
 
 ```bash
-git diff upstream-base HEAD --stat            # 修改版總共動了哪些檔案
-git diff upstream-base HEAD -- <檔案>          # 某個檔案改了什麼
-git log upstream-base..HEAD --oneline          # 修改版的所有提交
+git diff 60a645f HEAD --stat            # 修改版總共動了哪些檔案
+git diff 60a645f HEAD -- <檔案>          # 某個檔案改了什麼
+git log 60a645f..HEAD --oneline          # 修改版的所有提交
 ```
 
 截至 v1.6.12，和原作者底稿相比：
@@ -93,7 +93,7 @@ git log upstream-base..HEAD --oneline          # 修改版的所有提交
 | 桌面版啟動 | `electron/main.cjs` | 等待時間、錯誤訊息附紀錄檔 |
 | 打包與測試 | `.github/workflows/*.yml` | 安裝檔先上傳、測試錯誤標示 |
 
-完整清單：`git diff upstream-base HEAD --stat`。
+完整清單：`git diff 60a645f HEAD --stat`。
 
 ## 之後的提交怎麼標
 

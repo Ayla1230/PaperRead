@@ -23,7 +23,7 @@ python scripts/i18n_check.py      # 介面文字有沒有漏套翻譯
 
 ## 提交怎麼標（分清楚原作者和修改版）
 
-原作者底稿在標籤 `upstream-base`，修改內容整理在 `docs/MODIFICATIONS.md`。每筆提交只放一類，開頭標明：
+原作者底稿是提交 `60a645f`（2026-10-27），修改內容整理在 `docs/MODIFICATIONS.md`。每筆提交只放一類，開頭標明：
 
 - `fix:` 缺陷修正
 - `feat:` 新功能
