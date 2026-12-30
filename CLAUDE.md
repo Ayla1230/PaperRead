@@ -1,6 +1,6 @@
-# PaperRead（Ayla1230 修改版）
+# pApeR RReader（Ayla1230）
 
-這是 Ayla 從 [YuriyLin/PaperRead](https://github.com/YuriyLin/PaperRead) fork 出來的修改版：論文閱讀、翻譯、批注與文獻管理工具。後端是 Python 套件 `easyread`（指令名稱沿用 `easyread`），前端在 `easyread/web/`，桌面版是 `electron/`。
+這是 Ayla 的獨立專案 pApeR RReader（github.com/Ayla1230/pApeR-RReader），2.0.0 起從她的 PaperRead 修改版獨立出來；最早是從 [YuriyLin/PaperRead](https://github.com/YuriyLin/PaperRead) fork 出來的修改版：論文閱讀、翻譯、批注與文獻管理工具。後端是 Python 套件 `easyread`（指令名稱沿用 `easyread`），前端在 `easyread/web/`，桌面版是 `electron/`。
 
 ## 最重要的規則
 
@@ -49,7 +49,7 @@ python scripts/i18n_check.py      # 介面文字有沒有漏套翻譯
 `CHANGELOG.md` 最上面新增一節，格式照舊：
 
 ```
-## v1.6.12（2026-12-07，Ayla1230 修改版）
+## v2.0.1（2027-01-05，pApeR RReader）
 
 - 用一般使用者看得懂的話寫改了什麼。
 ```

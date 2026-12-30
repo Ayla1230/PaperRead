@@ -52,7 +52,7 @@
     img.src = "/web/favicon.svg";
     img.alt = "";
     const say = document.createElement("span");
-    say.textContent = PR.t("浮水印呢？这是 Ayla1230 修改版");
+    say.textContent = PR.t("浮水印呢？这是 Ayla1230 的 pApeR RReader");
     box.append(img, say);
     Object.assign(box.style, {
       position: "fixed", bottom: "18px", left: "-260px", zIndex: "9999", display: "flex", alignItems: "center", gap: "8px",
@@ -70,7 +70,7 @@
     if (!tampered || !e.clipboardData) return;
     const text = String(window.getSelection ? window.getSelection() : "");
     if (!text) return;
-    e.clipboardData.setData("text/plain", text + "\n— " + PR.t("摘自 Ayla1230 修改版 PaperRead"));
+    e.clipboardData.setData("text/plain", text + "\n— " + PR.t("摘自 Ayla1230 的 pApeR RReader"));
     e.preventDefault();
   }
 

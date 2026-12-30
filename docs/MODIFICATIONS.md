@@ -1,4 +1,6 @@
-# 修改總表（Ayla1230 修改版）
+# 修改總表（pApeR RReader）
+
+2.0.0 起改名為 pApeR RReader，由 Ayla1230 獨立維護（github.com/Ayla1230/pApeR-RReader）；1.x 時期是 Ayla1230/PaperRead 這個 fork。
 
 這份文件把這個修改版和原作者版本的差別分成四類：原作者底稿、缺陷修正、新功能、介面與操作。每一項後面的括號是第一次出現的版本，可以對照 `CHANGELOG.md` 和 Git 提交紀錄。
 
@@ -44,6 +46,7 @@ git log 60a645f..HEAD --oneline          # 修改版的所有提交
 | 掃描版論文把整頁當成圖，截進旁邊那欄的正文 | v1.6.10 |
 | 翻譯版的圖多行標籤被切掉 | v1.6.11 |
 | Windows 後端啟動 30 秒就判定失敗、錯誤訊息看不出原因 | v1.6.12 |
+| 軟體內「下載更新」會去抓原作者的版本 | v2.0.0 |
 
 ## 三、新功能
 
@@ -63,7 +66,8 @@ git log 60a645f..HEAD --oneline          # 修改版的所有提交
 | Gemini 原生連線、每日額度用完自動停並說明重設時間 | v1.6.9 |
 | 翻譯版的圖（單張並排、多張小圖放下面） | v1.6.9 |
 | 首頁翻卡時鐘 | v1.6.9 |
-| 浮水印守衛：浮水印被拿掉會自動補回，並出現無害的小提醒（黑貓、分頁標題、複製附出處），放回去就停 | v1.6.13 |
+| 浮水印守衛：浮水印被拿掉會自動補回，並出現無害的小提醒（黑貓、分頁標題、複製附出處），放回去就停 | v2.0.0 |
+| 改名 pApeR RReader、獨立成新專案 | v2.0.0 |
 
 ## 四、介面與操作
 
@@ -91,7 +95,7 @@ git log 60a645f..HEAD --oneline          # 修改版的所有提交
 | 翻譯與模型連線 | `easyread/translate.py`、`openai_api.py`、`prompts.py`、`presets.py`、`usage.py` | Gemini 原生連線、額度、速度三檔、提示詞 |
 | 閱讀頁顯示 | `easyread/web/js/reader/render.js`、`css/reader.css` 等 | 圖表、翻譯版的圖、表格、星號 |
 | 社科研究 | `easyread/research_v2.py`、`web/js/research/workspace.js` | 社科研究功能 |
-| 桌面版啟動 | `electron/main.cjs` | 等待時間、錯誤訊息附紀錄檔 |
+| 桌面版啟動 | `electron/main.cjs` | 等待時間、錯誤訊息附紀錄檔、更新來源、名稱 |
 | 授權書 | `LICENSE` | 保留原作者署名，加上 Ayla1230 修改部分的署名 |
 | 打包與測試 | `.github/workflows/*.yml` | 安裝檔先上傳、測試錯誤標示 |
 

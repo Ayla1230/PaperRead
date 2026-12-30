@@ -44,7 +44,7 @@ function backendCommand() {
   if (app.isPackaged) {
     const executable = packagedBackend();
     if (!fs.existsSync(executable)) {
-      throw new Error(isZh() ? `找不到打包後的 PaperRead 後端：${executable}` : `Bundled PaperRead backend not found: ${executable}`);
+      throw new Error(isZh() ? `找不到打包後的 pApeR RReader 後端：${executable}` : `Bundled PaperRead backend not found: ${executable}`);
     }
     return { command: executable, args: ["serve", "--port", "0"], cwd: os.homedir() };
   }
@@ -99,7 +99,7 @@ function startBackend() {
       fn(value);
     };
     const timer = setTimeout(() => {
-      finish(reject, new Error((isZh() ? "PaperRead 後端啟動超時。" : "PaperRead backend timed out while starting. ") + output.slice(-500) + logTail()));
+      finish(reject, new Error((isZh() ? "pApeR RReader 後端啟動超時。" : "pApeR RReader backend timed out while starting. ") + output.slice(-500) + logTail()));
       stopBackend();
     }, 120000);  // Ayla1230：Windows 單一執行檔要先解壓、防毒掃描，30 秒常不夠
 
@@ -120,7 +120,7 @@ function startBackend() {
     });
     backend.once("error", (error) => finish(reject, error));
     backend.once("exit", (code, signal) => {
-      if (!settled) finish(reject, new Error((isZh() ? `PaperRead 後端退出（code=${code}, signal=${signal}）。` : `PaperRead backend exited (code=${code}, signal=${signal}). `) + output.slice(-500)));
+      if (!settled) finish(reject, new Error((isZh() ? `pApeR RReader 後端退出（code=${code}, signal=${signal}）。` : `PaperRead backend exited (code=${code}, signal=${signal}). `) + output.slice(-500)));
       backend = undefined;
       backendReady = undefined;
       backendUrl = undefined;
@@ -325,7 +325,7 @@ async function createWindow() {
   } catch (error) {
     if (mainWindow !== openingWindow || quitting) return;
     startup.mark(app, "startup-failed");
-    dialog.showErrorBox(isZh() ? "PaperRead 啟動失敗" : "PaperRead failed to start", error.message);
+    dialog.showErrorBox(isZh() ? "pApeR RReader 啟動失敗" : "pApeR RReader failed to start", error.message);
     app.quit();
   } finally {
     windowOpening = false;
@@ -353,7 +353,7 @@ if (!app.requestSingleInstanceLock()) {
     deepLink.register(app, process);
     registerUpdates({
       app, ipcMain, updater: require("electron-updater").autoUpdater, trustedWindow,
-      repository: process.env.EASYREAD_UPDATE_REPOSITORY || "YuriyLin/PaperRead",
+      repository: process.env.EASYREAD_UPDATE_REPOSITORY || "Ayla1230/pApeR-RReader",  // Ayla1230：以前指向原作者，會下載到原作者的版本
       getWindow: () => mainWindow,
       prepareInstall: stopBackendGracefully,
       recover: async () => {

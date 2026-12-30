@@ -124,7 +124,7 @@
       document.addEventListener("copy", (e) => {
         const text = String(window.getSelection ? window.getSelection() : "");
         if (!text || !e.clipboardData) return;
-        e.clipboardData.setData("text/plain", text + "\n— " + PR.t("摘自 Ayla1230 修改版 PaperRead"));
+        e.clipboardData.setData("text/plain", text + "\n— " + PR.t("摘自 Ayla1230 的 pApeR RReader"));
         e.preventDefault();
       }, true);
     }

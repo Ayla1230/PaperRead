@@ -1,24 +1,23 @@
-# PaperRead
+# pApeR RReader
 
 <p align="center">
-  <img src="easyread/web/paperread-mark.png" width="88" alt="PaperRead">
+  <img src="easyread/web/paperread-mark.png" width="88" alt="pApeR RReader">
 </p>
 
 <p align="center">
-  <strong>從研究探索到論文精讀的個人研究工作區</strong><br>
-  以繁體中文介面閱讀論文、整理候選清單、規劃閱讀路徑，並保留可回到原文核對的研究脈絡。
+  <strong>Ayla1230 的論文閱讀、翻譯與研究工作區</strong><br>
+  以繁體中文逐句對照閱讀論文，圖表、公式、統計結果一起翻譯，並能回到原文核對。
 </p>
 
 <p align="center">
-  <a href="https://github.com/YuriyLin/PaperRead/releases/latest">下載 PaperRead</a> ·
-  <a href="https://github.com/YuriyLin/PaperRead/issues">回報問題</a> ·
-  <a href="README.en.md">English</a>
+  <a href="https://github.com/Ayla1230/pApeR-RReader/releases/latest">下載 pApeR RReader</a> ·
+  <a href="https://github.com/Ayla1230/pApeR-RReader/issues">回報問題</a> ·
+  <a href="docs/MODIFICATIONS.md">和原作者版本的差別</a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Windows%20x64%20%7C%20macOS%20arm64%20%7C%20Linux%20x64-支援-2f6070" alt="支援平臺：Windows x64、macOS arm64、Linux x64">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT License">
-</p>
+> **來源與授權**：pApeR RReader 以 [YuriyLin/PaperRead](https://github.com/YuriyLin/PaperRead)（MIT 授權）為基礎，由 Ayla1230 修改、擴充並獨立維護（2.0.0 起）。原作者的著作權聲明保留在 [LICENSE](LICENSE)。修改內容見 [docs/MODIFICATIONS.md](docs/MODIFICATIONS.md)，版本紀錄見 [CHANGELOG.md](CHANGELOG.md)。
+
+以下是原作者 PaperRead 的介紹與功能說明，pApeR RReader 都保留：
 
 PaperRead 是以 EasyRead 為基礎整理的個人研究工具。它保留原有的 PDF 排版、雙語閱讀、原文定位、批註與 AI 對話能力，再加入研究探索和閱讀規劃流程，讓「找到論文」與「真正讀懂論文」接在同一個工作區裡。
 

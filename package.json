@@ -1,10 +1,13 @@
 {
   "name": "paperread-desktop",
-  "version": "1.6.12",
-  "description": "PaperRead personal research workspace",
+  "version": "2.0.0",
+  "description": "pApeR RReader: Ayla1230 personal research workspace, based on PaperRead",
   "author": {
-    "name": "YuriyLin"
+    "name": "Ayla1230"
   },
+  "contributors": [
+    "YuriyLin (PaperRead, original author)"
+  ],
   "main": "electron/main.cjs",
   "private": true,
   "scripts": {
@@ -19,10 +22,10 @@
   },
   "build": {
     "appId": "com.edwardxlai.easyread",
-    "productName": "PaperRead",
+    "productName": "pApeR RReader",
     "protocols": [
       {
-        "name": "PaperRead",
+        "name": "pApeR RReader",
         "schemes": [
           "easyread",
           "paperread"
@@ -64,7 +67,7 @@
       "createDesktopShortcut": true,
       "installerIcon": "electron/assets/paperread.ico",
       "uninstallerIcon": "electron/assets/paperread.ico",
-      "artifactName": "PaperRead-Setup-${version}.exe",
+      "artifactName": "pApeR-RReader-Setup-${version}.exe",
       "installerLanguages": [
         "zh_TW",
         "en_US"
@@ -72,6 +75,7 @@
       "language": "1028"
     },
     "mac": {
+      "artifactName": "pApeR-RReader-${version}-${arch}.${ext}",
       "icon": "electron/assets/icon.png",
       "target": [
         {
@@ -86,6 +90,7 @@
       "hardenedRuntime": false
     },
     "linux": {
+      "artifactName": "pApeR-RReader-${version}.${ext}",
       "icon": "electron/assets/icon.png",
       "target": [
         {
@@ -101,7 +106,7 @@
       {
         "provider": "github",
         "owner": "Ayla1230",
-        "repo": "PaperRead"
+        "repo": "pApeR-RReader"
       }
     ]
   },
@@ -110,6 +115,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/YuriyLin/PaperRead.git"
+    "url": "https://github.com/Ayla1230/pApeR-RReader.git"
   }
 }
