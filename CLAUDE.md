@@ -1,12 +1,11 @@
 # pApeR RReader（Ayla1230）
 
-這是 Ayla 的獨立專案 pApeR RReader（github.com/Ayla1230/pApeR-RReader），2.0.0 起從她的 PaperRead 修改版獨立出來；最早是從 [YuriyLin/PaperRead](https://github.com/YuriyLin/PaperRead) fork 出來的修改版：論文閱讀、翻譯、批注與文獻管理工具。後端是 Python 套件 `easyread`（指令名稱沿用 `easyread`），前端在 `easyread/web/`，桌面版是 `electron/`。
+這是 Ayla 的獨立專案 pApeR RReader（github.com/Ayla1230/pApeR-RReader）：論文閱讀、翻譯、批注與文獻管理工具。後端是 Python 套件 `easyread`（指令名稱沿用 `easyread`），前端在 `easyread/web/`，桌面版是 `electron/`。
 
 ## 最重要的規則
 
-- **盡量不動上游原作者的程式碼。** 優先只改 Ayla 自己加的功能。如果非改上游原有的邏輯不可，先說明要改哪裡、為什麼，改動越小越好。
-  - 想知道某個檔案原本上游長什麼樣：
-    `git fetch --depth 1 https://github.com/YuriyLin/PaperRead HEAD && git diff FETCH_HEAD -- <檔案>`
+- 改動越小越好，不要順手重寫沒問題的地方。
+- `LICENSE` 裡的兩行著作權聲明都要保留，不能刪。
 - Ayla 沒有在本機裝 Python，主要靠雲端工作階段改程式、靠 GitHub Actions 測試和打包。回覆時用繁體中文，說明要白話，少用術語。
 - 安裝檔一律從 GitHub Releases 下載，不要叫她在本機自己打包。
 
@@ -21,16 +20,15 @@ python scripts/i18n_check.py      # 介面文字有沒有漏套翻譯
 
 改了功能或修了 bug，盡量在 `tests/` 補一個測試。
 
-## 提交怎麼標（分清楚原作者和修改版）
+## 提交怎麼標
 
-原作者底稿是提交 `60a645f`（2026-10-27），修改內容整理在 `docs/MODIFICATIONS.md`。每筆提交只放一類，開頭標明：
+每筆提交只放一類，開頭標明：
 
 - `fix:` 缺陷修正
 - `feat:` 新功能
 - `ui:` 介面與操作
 - `perf:` / `test:` / `ci:` / `chore:` / `docs:` 加速、測試、打包、雜項、文件
 
-改到原作者的檔案時，提交說明最後加一行 `動到原作者：檔名`。新增功能、修正或介面修改後，順手把那一項補進 `docs/MODIFICATIONS.md`。
 
 ## 介面文字（中英雙語）
 

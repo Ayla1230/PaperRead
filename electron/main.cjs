@@ -353,7 +353,7 @@ if (!app.requestSingleInstanceLock()) {
     deepLink.register(app, process);
     registerUpdates({
       app, ipcMain, updater: require("electron-updater").autoUpdater, trustedWindow,
-      repository: process.env.EASYREAD_UPDATE_REPOSITORY || "Ayla1230/pApeR-RReader",  // Ayla1230：以前指向原作者，會下載到原作者的版本
+      repository: process.env.EASYREAD_UPDATE_REPOSITORY || "Ayla1230/pApeR-RReader",
       getWindow: () => mainWindow,
       prepareInstall: stopBackendGracefully,
       recover: async () => {

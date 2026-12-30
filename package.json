@@ -5,9 +5,6 @@
   "author": {
     "name": "Ayla1230"
   },
-  "contributors": [
-    "YuriyLin (PaperRead, original author)"
-  ],
   "main": "electron/main.cjs",
   "private": true,
   "scripts": {

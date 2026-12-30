@@ -107,8 +107,8 @@ jobs:
           Docker browser edition:
 
           \`\`\`bash
-          docker pull ghcr.io/yuriylin/paperread:${GITHUB_REF_NAME}
-          docker run -d --name paperread --restart unless-stopped -p 8765:8765 -v paperread-data:/data/PaperRead ghcr.io/yuriylin/paperread:${GITHUB_REF_NAME}
+          docker pull ghcr.io/ayla1230/paperread:${GITHUB_REF_NAME}
+          docker run -d --name paperread --restart unless-stopped -p 8765:8765 -v paperread-data:/data/PaperRead ghcr.io/ayla1230/paperread:${GITHUB_REF_NAME}
           \`\`\`
 
           Open http://localhost:8765 after the container starts.
